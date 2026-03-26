@@ -1,0 +1,112 @@
+{
+  "tools": [
+    {
+      "name": "get_pr_diff",
+      "description": "Get the FULL unified diff with CODE CHANGES for a Bitbucket pull request. Shows detailed line-by-line changes including actual code. This is the complete diff output. Use get_pr_diffstat for statistics only. Warning: Can be very large for PRs with many changes. Supports filtering to include/exclude specific files.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Full Bitbucket PR URL (e.g., https://bitbucket.org/workspace/repo/pull-requests/123)"
+          },
+          "workspace": {
+            "type": "string",
+            "description": "Bitbucket workspace name (used if url not provided)"
+          },
+          "repo_slug": {
+            "type": "string",
+            "description": "Repository slug (used if url not provided)"
+          },
+          "pull_request_id": {
+            "type": "number",
+            "description": "Pull request ID/number (used if url not provided)"
+          },
+          "include_pattern": {
+            "type": "string",
+            "description": "Optional glob pattern to ONLY include matching files (e.g., '*.js', 'src/**/*.ts', 'api/*.java'). Can use wildcards: * (any), ** (recursive), ? (single char)"
+          },
+          "exclude_pattern": {
+            "type": "string",
+            "description": "Optional glob pattern to EXCLUDE matching files (e.g., '*.test.js', '**/node_modules/**', 'dist/**'). Applied after include_pattern if both specified"
+          }
+        },
+        "oneOf": [
+          { "required": ["url"] },
+          { "required": ["workspace", "repo_slug", "pull_request_id"] }
+        ]
+      }
+    },
+    {
+      "name": "get_pr_diffstat",
+      "description": "Get STATISTICS ONLY (no code) for files changed in a Bitbucket pull request. Returns a table showing: file paths, lines added/removed per file, file status (added/modified/removed), and total summary. This does NOT include actual code changes - use get_pr_diff for that. Perfect for getting a quick overview of PR scope. Supports filtering to include/exclude specific files.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Full Bitbucket PR URL (e.g., https://bitbucket.org/workspace/repo/pull-requests/123)"
+          },
+          "workspace": {
+            "type": "string",
+            "description": "Bitbucket workspace name (used if url not provided)"
+          },
+          "repo_slug": {
+            "type": "string",
+            "description": "Repository slug (used if url not provided)"
+          },
+          "pull_request_id": {
+            "type": "number",
+            "description": "Pull request ID/number (used if url not provided)"
+          },
+          "include_pattern": {
+            "type": "string",
+            "description": "Optional glob pattern to ONLY include matching files (e.g., '*.js', 'src/**/*.ts', 'api/*.java'). Can use wildcards"
+          },
+          "exclude_pattern": {
+            "type": "string",
+            "description": "Optional glob pattern to EXCLUDE matching files (e.g., '*.test.js', '**/node_modules/**', 'dist/**'). Applied after include_pattern"
+          }
+        },
+        "oneOf": [
+          { "required": ["url"] },
+          { "required": ["workspace", "repo_slug", "pull_request_id"] }
+        ]
+      }
+    },
+    {
+      "name": "get_pr_info",
+      "description": "Get detailed information about a Bitbucket pull request including title, description, author, reviewers, status, source/destination branches, and more.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Full Bitbucket PR URL"
+          },
+          "workspace": {
+            "type": "string",
+            "description": "Bitbucket workspace name"
+          },
+          "repo_slug": {
+            "type": "string",
+            "description": "Repository slug"
+          },
+          "pull_request_id": {
+            "type": "number",
+            "description": "Pull request ID/number"
+          }
+        },
+        "oneOf": [
+          { "required": ["url"] },
+          { "required": ["workspace", "repo_slug", "pull_request_id"] }
+        ]
+      }
+    }
+  ],
+  "server_info": {
+    "name": "bitbucket-mcp-server",
+    "version": "1.1.0",
+    "note": "Filter parameters (include_pattern, exclude_pattern) are available for get_pr_diff and get_pr_diffstat tools. If not visible in Claude, restart Claude Desktop completely."
+  }
+}
