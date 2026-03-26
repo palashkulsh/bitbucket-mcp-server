@@ -1,0 +1,32 @@
+{
+  "name": "bitbucket-mcp-server",
+  "version": "1.1.0",
+  "description": "MCP server for Bitbucket PR diff and diffstat operations with file filtering support",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "bitbucket-mcp-server": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "bitbucket",
+    "diff",
+    "diffstat",
+    "pull-request"
+  ],
+  "author": "yourusername",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.5.0",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.3"
+  }
+}
