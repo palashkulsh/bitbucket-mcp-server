@@ -17,7 +17,7 @@ A Model Context Protocol (MCP) server that provides tools for interacting with B
 - ✨ **Combined Filtering**: Use both include and exclude patterns together
 - 📚 See [FILTERING_GUIDE.md](./FILTERING_GUIDE.md) for detailed examples
 
-## Installation
+## Installation 
 
 ```bash
 npm install
